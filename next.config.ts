@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // The old Tools page is now Products
+  // Old links to /products go to the Tools page
   async redirects() {
-    return [{ source: "/tools", destination: "/products", permanent: true }];
+    return [{ source: "/products", destination: "/tools", permanent: true }];
   },
 };
 

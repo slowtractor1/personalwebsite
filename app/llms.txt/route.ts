@@ -49,7 +49,7 @@ export function GET() {
     "",
     ...hobbies.map((h) => `- ${abs(h)}`),
     "",
-    "## Products",
+    "## Tools",
     "",
     ...products.map((p) => `- [${p.name}](${p.href}) (${p.category}): ${p.description}`),
     "",

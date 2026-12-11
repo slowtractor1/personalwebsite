@@ -4,15 +4,15 @@ import { PageTitle } from "@/components/ui";
 import ProductList from "@/components/ProductList";
 
 export const metadata: Metadata = {
-  title: "Products",
-  description: "The products George Hannah uses for productivity, creative work and coding.",
+  title: "Tools",
+  description: "The tools George Hannah uses for productivity, creative work and coding.",
 };
 
-export default function ProductsPage() {
+export default function ToolsPage() {
   return (
     <>
       <PageTitle
-        title="Products"
+        title="Tools"
         intro="The software I use and recommend, for getting work done, making things and writing code."
       />
       <ProductList products={products} />

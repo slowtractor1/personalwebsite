@@ -103,9 +103,9 @@ export const hobbies: string[] = [
   // TODO: add a couple more lines about what you do outside work.
 ];
 
-// ── PRODUCTS PAGE (/products) ────────────────────────────────
+// ── TOOLS PAGE (/tools) ───── ────────────────────────────────
 // Software I use and recommend. "category" decides which toggle it
-// appears under at the top of the page. To add a category, add it to
+// appears under at the top of the Tools page. To add a category, add it to
 // productCategories and use it on a product.
 export const productCategories = ["Productivity", "Creativity", "Coding"] as const;
 export type ProductCategory = (typeof productCategories)[number];
@@ -220,7 +220,7 @@ export const contact = {
 // "short" is an optional shorter label used on phones.
 export const nav: { label: string; href: string; short?: string }[] = [
   { label: "Home", href: "/" },
-  { label: "Products", href: "/products" },
+  { label: "Tools", href: "/tools" },
   { label: "Books", href: "/books" },
   { label: "Saved", href: "/saved" },
   { label: "Agent mode", href: "/llms.txt", short: "Agent" },
