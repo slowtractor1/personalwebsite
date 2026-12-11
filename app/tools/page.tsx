@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { tools } from "@/content/site";
-import { ExternalLink, PageTitle, Section, muted, row } from "@/components/ui";
+import { products } from "@/content/site";
+import { PageTitle } from "@/components/ui";
+import ProductList from "@/components/ProductList";
 
 export const metadata: Metadata = {
   title: "Tools",
-  description: "The software and services George Hannah uses for work, writing and Best Practice.",
+  description: "The tools George Hannah uses for productivity, creative work and coding.",
 };
 
 export default function ToolsPage() {
@@ -12,28 +13,9 @@ export default function ToolsPage() {
     <>
       <PageTitle
         title="Tools"
-        intro="The software I use day to day, for legal work, writing and running Best Practice."
+        intro="The software I use and recommend, for getting work done, making things and writing code."
       />
-      {tools.map((g) => (
-        <Section key={g.group} id={g.group.toLowerCase().replace(/\W+/g, "-")} title={g.group}>
-          <ul>
-            {g.items.map((t) => (
-              <li key={t.name}>
-                <ExternalLink href={t.href} className={`group ${row}`}>
-                  <span className="font-medium">{t.name}</span>
-                  <span
-                    aria-hidden="true"
-                    className={`ml-1 inline-block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${muted}`}
-                  >
-                    ↗
-                  </span>
-                  <span className={`block ${muted}`}>{t.description}</span>
-                </ExternalLink>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      ))}
+      <ProductList products={products} />
     </>
   );
 }
