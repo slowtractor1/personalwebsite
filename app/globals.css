@@ -31,8 +31,73 @@ body {
   border-radius: 4px;
 }
 
+/* Hide the scrollbar on the menu if it has to scroll on small phones */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Sun and moon spin and grow as they swap */
+.theme-icon {
+  transition:
+    transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 300ms ease;
+}
+
+/* Light/dark switch: the new theme spreads out in a circle (see ThemeToggle).
+   Turn off the browser's default cross-fade so the circle is crisp. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 1;
+}
+
+/* Content rises gently into place when a page loads */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise > * {
+  animation: rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rise > *:nth-child(2) { animation-delay: 60ms; }
+.rise > *:nth-child(3) { animation-delay: 120ms; }
+.rise > *:nth-child(4) { animation-delay: 180ms; }
+.rise > *:nth-child(5) { animation-delay: 240ms; }
+.rise > *:nth-child(6) { animation-delay: 300ms; }
+.rise > *:nth-child(n + 7) { animation-delay: 360ms; }
+
+/* Product cards fade in when you change the category */
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pop {
+  animation: pop 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
+    animation: none !important;
   }
 }

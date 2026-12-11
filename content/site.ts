@@ -103,39 +103,82 @@ export const hobbies: string[] = [
   // TODO: add a couple more lines about what you do outside work.
 ];
 
-// ── TOOLS PAGE (/tools) ──────────────────────────────────────
-export type Tool = { name: string; description: string; href: string };
-export type ToolGroup = { group: string; items: Tool[] };
+// ── PRODUCTS PAGE (/products) ────────────────────────────────
+// Software I use and recommend. "category" decides which toggle it
+// appears under at the top of the page. To add a category, add it to
+// productCategories and use it on a product.
+export const productCategories = ["Productivity", "Creativity", "Coding"] as const;
+export type ProductCategory = (typeof productCategories)[number];
 
-// TODO: add the tools you actually use. Groups appear in this order.
-export const tools: ToolGroup[] = [
+export type Product = {
+  name: string;
+  description: string;
+  href: string;
+  category: ProductCategory;
+};
+
+// TODO: add the products you actually use.
+export const products: Product[] = [
   {
-    group: "Writing",
-    items: [
-      {
-        name: "Substack",
-        description: "Where I write and send the Best Practice newsletter.",
-        href: "https://substack.com",
-      },
-    ],
+    name: "Claude",
+    description: "Research, first drafts, and building things like this website.",
+    href: "https://claude.ai",
+    category: "Productivity",
   },
   {
-    group: "AI",
-    items: [
-      {
-        name: "Claude",
-        description: "Research, first drafts, and building things like this website.",
-        href: "https://claude.ai",
-      },
-    ],
+    name: "Substack",
+    description: "Where I write and send the Best Practice newsletter.",
+    href: "https://substack.com",
+    category: "Creativity",
   },
   {
-    group: "This website",
-    items: [
-      { name: "Next.js", description: "The framework the site is built with.", href: "https://nextjs.org" },
-      { name: "Tailwind CSS", description: "Styling.", href: "https://tailwindcss.com" },
-      { name: "Vercel", description: "Hosting.", href: "https://vercel.com" },
-    ],
+    name: "Next.js",
+    description: "The framework this site is built with.",
+    href: "https://nextjs.org",
+    category: "Coding",
+  },
+  {
+    name: "Tailwind CSS",
+    description: "Styling for this site.",
+    href: "https://tailwindcss.com",
+    category: "Coding",
+  },
+  {
+    name: "Vercel",
+    description: "Hosting for this site.",
+    href: "https://vercel.com",
+    category: "Coding",
+  },
+];
+
+// ── BOOKS PAGE (/books) ──────────────────────────────────────
+// "status" sorts each book into a shelf. "note" and "href" are optional.
+export type Book = {
+  title: string;
+  author: string;
+  status: "Reading" | "Read";
+  note?: string;
+  href?: string;
+};
+
+// TODO: replace these examples with your own books.
+export const books: Book[] = [
+  {
+    title: "Example book I'm reading",
+    author: "Example author",
+    status: "Reading",
+    note: "One line on why it's worth reading.",
+  },
+  {
+    title: "Example book I've read",
+    author: "Example author",
+    status: "Read",
+    note: "One line on what stuck with me.",
+  },
+  {
+    title: "Another example book",
+    author: "Example author",
+    status: "Read",
   },
 ];
 
@@ -173,10 +216,12 @@ export const contact = {
 };
 
 // ── MENU ──────────────────────────────────────────────────────
-// The links in the burger menu, in order. "note" is optional small grey text.
-export const nav: { label: string; href: string; note?: string }[] = [
+// The links in the pill-shaped menu at the top, in order.
+// "short" is an optional shorter label used on phones.
+export const nav: { label: string; href: string; short?: string }[] = [
   { label: "Home", href: "/" },
-  { label: "Tools", href: "/tools" },
+  { label: "Products", href: "/products" },
+  { label: "Books", href: "/books" },
   { label: "Saved", href: "/saved" },
-  { label: "Agent mode", href: "/llms.txt", note: "llms.txt" },
+  { label: "Agent mode", href: "/llms.txt", short: "Agent" },
 ];

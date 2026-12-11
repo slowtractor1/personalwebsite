@@ -34,6 +34,14 @@ export const metadata: Metadata = {
     title: site.name,
     description: site.description,
   },
+  // Browser tab icon: black "G" on light tabs, white "G" on dark tabs
+  icons: {
+    icon: [
+      { url: "/icon-light.png", type: "image/png", media: "(prefers-color-scheme: light)" },
+      { url: "/icon-dark.png", type: "image/png", media: "(prefers-color-scheme: dark)" },
+    ],
+    apple: "/icon-dark.png",
+  },
   twitter: {
     card: "summary_large_image",
     title: site.name,
@@ -59,9 +67,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
       </head>
       <body className="bg-white font-sans text-zinc-900 dark:bg-[#111113] dark:text-zinc-100">
-        <div className="mx-auto max-w-xl px-6 pb-16 pt-8 sm:pt-12">
+        <div className="mx-auto max-w-xl px-6 pb-16 pt-4">
           <SiteHeader />
-          <main className="text-[15px] leading-7">{children}</main>
+          <main className="rise text-[15px] leading-7">{children}</main>
           <footer className="mt-24 flex flex-col gap-1 text-sm text-zinc-500 sm:flex-row sm:justify-between dark:text-zinc-400">
             <p>Built with love and Claude</p>
             <p>© 2026 {site.name}</p>

@@ -24,7 +24,7 @@ export default function Home() {
   return (
     <>
       {/* 1. Hero */}
-      <div className="mt-10 sm:mt-14">
+      <div className="mt-12 sm:mt-16">
         <Image
           src={site.headshot.src}
           alt={site.headshot.alt}

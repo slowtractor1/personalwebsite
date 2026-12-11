@@ -87,7 +87,7 @@ export function Section({
 
 export function PageTitle({ title, intro }: { title: string; intro?: string }) {
   return (
-    <div className="mt-6 sm:mt-10">
+    <div className="mt-12 sm:mt-16">
       <h1 className="font-serif text-3xl font-extrabold tracking-tight">{title}</h1>
       {intro && <p className={`mt-4 ${body}`}>{intro}</p>}
     </div>
