@@ -21,11 +21,12 @@ export const site = {
 
 // ── 1. HERO ───────────────────────────────────────────────────
 // Each string is one paragraph. Keep it to 2–3 short paragraphs.
+// To add a link, write [the words](https://the-link.com)
 // TODO: replace with your own bio. This is a draft.
 export const bio: string[] = [
-  "I'm George. I'm 21, and I'm a Solicitor Apprentice at Lewis Silkin in London, where I'm qualifying as a solicitor while I work.",
-  "I also run Best Practice, a newsletter, website and podcast about how AI is changing the practice of law. I write it for lawyers who want to know what actually works, not what's in the press releases.",
-  "Mostly I'm interested in the gap between what legal technology promises and what it delivers on a Tuesday afternoon.",
+  "I'm George. I'm 21, and I'm a Solicitor Apprentice at [Lewis Silkin](https://www.lewissilkin.com) in London, where I'm qualifying as a solicitor while I work.",
+  "I also run [Best Practice](https://bestpractice.media), a newsletter, website and podcast about how AI is changing the practice of law. I write it for lawyers who want to know what actually works, not what's in the press releases.",
+  "Mostly I'm interested in the gap between what legal technology promises and what it delivers on a Tuesday afternoon. Outside work I'm usually [running](#hobbies). The easiest place to find me is [LinkedIn](https://www.linkedin.com/in/george-hannah-042078217/).",
 ];
 
 // ── 2. NOW ────────────────────────────────────────────────────
@@ -102,6 +103,67 @@ export const hobbies: string[] = [
   // TODO: add a couple more lines about what you do outside work.
 ];
 
+// ── TOOLS PAGE (/tools) ──────────────────────────────────────
+export type Tool = { name: string; description: string; href: string };
+export type ToolGroup = { group: string; items: Tool[] };
+
+// TODO: add the tools you actually use. Groups appear in this order.
+export const tools: ToolGroup[] = [
+  {
+    group: "Writing",
+    items: [
+      {
+        name: "Substack",
+        description: "Where I write and send the Best Practice newsletter.",
+        href: "https://substack.com",
+      },
+    ],
+  },
+  {
+    group: "AI",
+    items: [
+      {
+        name: "Claude",
+        description: "Research, first drafts, and building things like this website.",
+        href: "https://claude.ai",
+      },
+    ],
+  },
+  {
+    group: "This website",
+    items: [
+      { name: "Next.js", description: "The framework the site is built with.", href: "https://nextjs.org" },
+      { name: "Tailwind CSS", description: "Styling.", href: "https://tailwindcss.com" },
+      { name: "Vercel", description: "Hosting.", href: "https://vercel.com" },
+    ],
+  },
+];
+
+// ── SAVED PAGE (/saved) ──────────────────────────────────────
+// Articles, podcasts, books and videos worth keeping.
+export type SavedItem = {
+  title: string;
+  by: string; // author or publication
+  type: "Article" | "Podcast" | "Book" | "Video" | "Newsletter" | "Tool";
+  href: string;
+};
+
+// TODO: replace these examples with things you've saved.
+export const saved: SavedItem[] = [
+  {
+    title: "Example article about legal AI",
+    by: "Example publication",
+    type: "Article",
+    href: "https://bestpractice.media",
+  },
+  {
+    title: "Example podcast episode",
+    by: "Example podcast",
+    type: "Podcast",
+    href: "https://bestpractice.media",
+  },
+];
+
 // ── 7. CONTACT ────────────────────────────────────────────────
 export const contact = {
   linkedin: "https://www.linkedin.com/in/george-hannah-042078217/",
@@ -109,3 +171,12 @@ export const contact = {
   // TODO: put the email address you want visitors to use
   email: "hello@example.com",
 };
+
+// ── MENU ──────────────────────────────────────────────────────
+// The links in the burger menu, in order. "note" is optional small grey text.
+export const nav: { label: string; href: string; note?: string }[] = [
+  { label: "Home", href: "/" },
+  { label: "Tools", href: "/tools" },
+  { label: "Saved", href: "/saved" },
+  { label: "Agent mode", href: "/llms.txt", note: "llms.txt" },
+];
